@@ -3,7 +3,12 @@
   "displayName": "Closure Context Scan",
   "description": "Find memory retained by dead closures through V8 shared contexts, right in the Problems panel",
   "version": "0.1.0",
-  "publisher": "appystore",
+  "publisher": "Appystore",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0b1120",
+    "theme": "dark"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -13,8 +18,18 @@
   "engines": {
     "vscode": "^1.90.0"
   },
-  "categories": ["Debuggers", "Linters", "Other"],
-  "keywords": ["memory leak", "closure", "v8", "heap snapshot", "node"],
+  "categories": [
+    "Debuggers",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "memory leak",
+    "closure",
+    "v8",
+    "heap snapshot",
+    "node"
+  ],
   "main": "./extension.js",
   "activationEvents": [],
   "capabilities": {

@@ -1,9 +1,13 @@
 name: Publish VS Code extension
 
 # Runs when a GitHub release is published with a tag such as vscode-v0.1.0.
-# Requires two repository secrets, scoped to the "marketplace" environment:
-#   VSCE_PAT  Azure DevOps token with Marketplace (Manage) scope
-#   OVSX_PAT  Open VSX access token
+# Uses trusted publishing (OIDC) on both registries: no token is stored in GitHub.
+# Setup (once):
+#   VS Marketplace: publisher page > Trusted Publishing > Create
+#     owner IT-Skill31, repository closure-context-scan,
+#     workflow publish-vscode.yml, environment marketplace
+#   Open VSX: user settings > Trusted Publishers, same values
+#     (the first Open VSX version must be published by hand with a token)
 on:
   release:
     types: [published]
@@ -17,6 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: marketplace
+    permissions:
+      contents: read
+      id-token: write # required for trusted publishing
     defaults:
       run:
         working-directory: vscode-extension
@@ -38,9 +45,7 @@ jobs:
           fi
       - run: npm ci
       - run: npx vsce package --out extension.vsix
-      - run: npx vsce publish --packagePath extension.vsix
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-      - run: npx ovsx publish extension.vsix
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+      - name: Publish to VS Marketplace
+        run: npx vsce publish --oidc --packagePath extension.vsix --skip-duplicate
+      - name: Publish to Open VSX
+        run: npx ovsx publish extension.vsix --trusted-publishing --skip-duplicate
