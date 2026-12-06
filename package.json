@@ -1,6 +1,6 @@
 {
   "name": "closure-context-scan",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find memory retained by dead closures through V8 shared contexts",
   "main": "src/analyze.js",
   "directories": {

@@ -3,3 +3,4 @@ node_modules/.bin/**
 **/*.heapsnapshot
 **/*.vsix
 .gitignore
+images/*.svg
