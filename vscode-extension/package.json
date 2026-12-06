@@ -1,0 +1,121 @@
+{
+  "name": "closure-context-scan",
+  "displayName": "Closure Context Scan",
+  "description": "Find memory retained by dead closures through V8 shared contexts, right in the Problems panel",
+  "version": "0.1.0",
+  "publisher": "appystore",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/appystore/closure-context-scan.git",
+    "directory": "vscode-extension"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Debuggers", "Linters", "Other"],
+  "keywords": ["memory leak", "closure", "v8", "heap snapshot", "node"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Running a script to scan it executes workspace code, so it is only available in trusted workspaces. Analyzing an existing .heapsnapshot file works everywhere."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "closureContextScan.scanActiveFile",
+        "title": "Scan Current File for Closure Leaks",
+        "category": "Closure Context Scan",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "closureContextScan.scanFile",
+        "title": "Run Script and Scan for Closure Leaks...",
+        "category": "Closure Context Scan",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "closureContextScan.analyzeSnapshot",
+        "title": "Analyze Heap Snapshot...",
+        "category": "Closure Context Scan"
+      },
+      {
+        "command": "closureContextScan.clear",
+        "title": "Clear Results",
+        "category": "Closure Context Scan"
+      }
+    ],
+    "menus": {
+      "editor/title/context": [
+        {
+          "command": "closureContextScan.scanActiveFile",
+          "when": "resourceExtname =~ /^\\.(js|mjs|cjs)$/ && isWorkspaceTrusted"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "closureContextScan.scanFile",
+          "when": "resourceExtname =~ /^\\.(js|mjs|cjs)$/ && isWorkspaceTrusted",
+          "group": "closureContextScan"
+        },
+        {
+          "command": "closureContextScan.analyzeSnapshot",
+          "when": "resourceExtname == .heapsnapshot",
+          "group": "closureContextScan"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Closure Context Scan",
+      "properties": {
+        "closureContextScan.minSize": {
+          "type": "string",
+          "default": "100kb",
+          "pattern": "^\\d+(\\.\\d+)?\\s*(b|kb|mb|gb)?$",
+          "patternErrorMessage": "Use a size such as 100kb, 2mb or 1gb.",
+          "description": "Minimum retained size to report."
+        },
+        "closureContextScan.delay": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 3600000,
+          "description": "Milliseconds to wait before taking the snapshot (useful for servers). 0 means: take it when the script exits."
+        },
+        "closureContextScan.ignore": {
+          "type": "string",
+          "default": "node_modules",
+          "description": "Regular expression: ignore leaks whose closures all come from matching files. Leave empty to report everything."
+        },
+        "closureContextScan.timeoutSeconds": {
+          "type": "integer",
+          "default": 300,
+          "minimum": 10,
+          "maximum": 3600,
+          "description": "Stop the scan if it takes longer than this."
+        },
+        "closureContextScan.nodePath": {
+          "type": "string",
+          "default": "node",
+          "scope": "machine",
+          "description": "Node.js executable used to run your script (version 20 or later). Machine-level only: a workspace cannot change it."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "copy-cli": "node scripts/copy-cli.js",
+    "vscode:prepublish": "npm run copy-cli",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "acorn": "^8.19.0"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "ovsx": "1.4.0"
+  }
+}

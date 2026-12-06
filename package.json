@@ -1,0 +1,47 @@
+{
+  "name": "closure-context-scan",
+  "version": "0.1.0",
+  "description": "Find memory retained by dead closures through V8 shared contexts",
+  "main": "src/analyze.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "closure-context-scan run -- fixtures/leak.js"
+  },
+  "keywords": [
+    "memory-leak",
+    "closure",
+    "v8",
+    "heap-snapshot",
+    "heapsnapshot",
+    "nodejs",
+    "profiling",
+    "cli",
+    "devtools"
+  ],
+  "license": "MIT",
+  "author": "appystore",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/appystore/closure-context-scan.git"
+  },
+  "homepage": "https://github.com/appystore/closure-context-scan#readme",
+  "bugs": {
+    "url": "https://github.com/appystore/closure-context-scan/issues"
+  },
+  "dependencies": {
+    "acorn": "^8.19.0"
+  },
+  "bin": {
+    "closure-context-scan": "bin/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin",
+    "src"
+  ]
+}
