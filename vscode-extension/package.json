@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/appystore/closure-context-scan.git",
+    "url": "https://github.com/IT-Skill31/closure-context-scan.git",
     "directory": "vscode-extension"
   },
   "engines": {
@@ -101,7 +101,7 @@
           "type": "string",
           "default": "node",
           "scope": "machine",
-          "description": "Node.js executable used to run your script (version 20 or later). Machine-level only: a workspace cannot change it."
+          "description": "Node.js executable used to run your script (version 22 or later). Machine-level only: a workspace cannot change it."
         }
       }
     }

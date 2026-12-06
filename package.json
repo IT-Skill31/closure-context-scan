@@ -25,11 +25,11 @@
   "author": "appystore",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/appystore/closure-context-scan.git"
+    "url": "git+https://github.com/IT-Skill31/closure-context-scan.git"
   },
-  "homepage": "https://github.com/appystore/closure-context-scan#readme",
+  "homepage": "https://github.com/IT-Skill31/closure-context-scan#readme",
   "bugs": {
-    "url": "https://github.com/appystore/closure-context-scan/issues"
+    "url": "https://github.com/IT-Skill31/closure-context-scan/issues"
   },
   "dependencies": {
     "acorn": "^8.19.0"
@@ -38,7 +38,7 @@
     "closure-context-scan": "bin/cli.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "files": [
     "bin",

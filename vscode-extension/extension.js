@@ -149,7 +149,7 @@ function execute(cmdArgs, label, cwd) {
       child.on('error', (err) => {
         clearTimeout(timer);
         fail(err.code === 'ENOENT'
-          ? `Node.js not found ("${node}"). Install Node.js 20+ or set "closureContextScan.nodePath" in your user settings.`
+          ? `Node.js not found ("${node}"). Install Node.js 22+ or set "closureContextScan.nodePath" in your user settings.`
           : `Scan failed: ${err.message}`);
         resolve();
       });

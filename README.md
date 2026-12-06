@@ -46,7 +46,7 @@ Or without installing: `npx closure-context-scan run -- app.js`.
 
 Prefer your editor? The **Closure Context Scan** VS Code extension shows the same results in the Problems panel (see [`vscode-extension/`](vscode-extension/)).
 
-Requires Node.js 20 or later.
+Requires Node.js 22 or later.
 
 | Command / option | Description |
 |---|---|
@@ -93,7 +93,7 @@ A heap snapshot is a full dump of your process memory: it can contain secrets (e
 - Only analyzes JavaScript as it is executed. With TypeScript or a bundler, reported lines refer to the compiled code (no source map support yet).
 - The `.heapsnapshot` file is loaded fully into memory. A 114 MB heap took about 5 s to analyze; very large heaps need a lot of RAM.
 - Only closures that exist at snapshot time are visible.
-- V8 internals can change between Node versions (tested on Node 20, 22 and 24).
+- V8 internals can change between Node versions (tested on Node 22 and 24).
 
 ## Tests
 

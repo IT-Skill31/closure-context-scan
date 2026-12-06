@@ -31,11 +31,11 @@ Scripts and snapshots are also available from the Explorer context menu.
 | `closureContextScan.delay` | `0` | Milliseconds before the snapshot; `0` = when the script exits |
 | `closureContextScan.ignore` | `node_modules` | Regex of files to ignore |
 | `closureContextScan.timeoutSeconds` | `300` | Stop the scan after this time |
-| `closureContextScan.nodePath` | `node` | Node.js 20+ executable (user settings only) |
+| `closureContextScan.nodePath` | `node` | Node.js 22+ executable (user settings only) |
 
 ## Requirements
 
-Node.js 20 or later on your `PATH`, or set `closureContextScan.nodePath`.
+Node.js 22 or later on your `PATH`, or set `closureContextScan.nodePath`.
 
 ## Security
 
